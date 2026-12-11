@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Filon · Packs fournisseurs direct usine</title>
+<meta name="description" content="Les contacts de fournisseurs chinois direct usine sur WeChat, par catégorie, avec un guide pour commander et revendre. Vêtements, volants et plus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0b0d; --card:#151519; --line:#26262e; --txt:#ececf1; --mute:#9a9aa8; --acc:#c6ff3d; --acc2:#3dd6ff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--txt); font-family: Inter, system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(11,11,13,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .logo { font-family: "Archivo Black", sans-serif; font-size: 22px; letter-spacing: -.5px; }
+  .logo span { color: var(--acc); }
+  .btn { display: inline-block; background: var(--acc); color: #0b0b0d; font-weight: 800; padding: 14px 26px; border-radius: 10px; transition: transform .15s, box-shadow .15s; text-align: center; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(198,255,61,.25); }
+  .btn.small { padding: 9px 16px; font-size: 14px; }
+  .btn.ghost { background: transparent; color: var(--txt); border: 1px solid var(--line); }
+  .btn.off { background: #2a2a31; color: var(--mute); pointer-events: none; }
+
+  .hero { padding: 90px 0 70px; background: radial-gradient(circle at 85% 10%, #33195f 0, transparent 50%), radial-gradient(circle at 0% 90%, #13323a 0, transparent 45%); }
+  .tag { display: inline-block; border: 1px solid var(--acc); color: var(--acc); font-weight: 800; font-size: 12px; letter-spacing: 2px; padding: 5px 12px; border-radius: 30px; margin-bottom: 22px; }
+  h1 { font-family: "Archivo Black", sans-serif; font-size: clamp(38px, 7vw, 76px); line-height: .98; letter-spacing: -2px; text-transform: uppercase; }
+  h1 em { font-style: normal; color: var(--acc); }
+  .hero p { color: #c4c4cf; font-size: clamp(16px, 2.2vw, 20px); max-width: 640px; margin: 22px 0 32px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .facts { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 46px; color: var(--mute); font-size: 14px; }
+  .facts b { display: block; color: var(--txt); font-size: 22px; }
+
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: "Archivo Black", sans-serif; font-size: clamp(28px, 4.5vw, 44px); line-height: 1.05; text-transform: uppercase; letter-spacing: -1px; margin-bottom: 12px; }
+  .lead { color: var(--mute); font-size: 17px; max-width: 620px; margin-bottom: 40px; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .step .n { font-family: "Archivo Black", sans-serif; color: var(--acc); font-size: 30px; }
+  .step h3 { margin: 6px 0; font-size: 18px; }
+  .step p { color: var(--mute); font-size: 15px; }
+
+  .packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .pack { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; position: relative; }
+  .pack.hot { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc), 0 20px 60px rgba(198,255,61,.08); }
+  .pack .badge { position: absolute; top: -12px; left: 22px; background: var(--acc); color: #0b0b0d; font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 4px 10px; border-radius: 20px; }
+  .pack .ico { font-size: 34px; }
+  .pack h3 { font-family: "Archivo Black", sans-serif; font-size: 22px; text-transform: uppercase; margin: 10px 0 4px; }
+  .pack .price { font-size: 34px; font-weight: 800; margin: 8px 0 14px; }
+  .pack .price small { font-size: 14px; color: var(--mute); font-weight: 400; }
+  .pack ul { list-style: none; margin-bottom: 22px; flex: 1; }
+  .pack li { padding: 6px 0 6px 26px; position: relative; color: #cfcfd8; font-size: 15px; border-bottom: 1px dashed var(--line); }
+  .pack li::before { content: "✓"; position: absolute; left: 0; color: var(--acc); font-weight: 800; }
+  .pack.soon { opacity: .55; }
+
+  .inside { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .box h3 { font-size: 18px; margin-bottom: 8px; color: var(--acc); }
+  .box p, .box li { color: #cfcfd8; font-size: 15px; }
+  .box ul { padding-left: 18px; }
+  .warn { border-color: #5a2020; background: #1b1012; }
+  .warn h3 { color: #ff6b6b; }
+
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary::after { content: "+"; color: var(--acc); font-weight: 800; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { color: var(--mute); margin-top: 10px; }
+
+  .final { text-align: center; }
+  .final p { color: var(--mute); margin: 0 auto 28px; max-width: 520px; }
+  footer { border-top: 1px solid var(--line); padding: 36px 0 50px; color: var(--mute); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { text-decoration: underline; }
+  @media (max-width: 600px) { .hide-m { display: none; } section { padding: 60px 0; } .hero { padding: 60px 0 50px; } }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#" class="logo">LE <span>FILON</span></a>
+  <a href="#packs" class="btn small">Voir les packs</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="tag">PACKS FOURNISSEURS · DIRECT USINE</div>
+  <h1>Les fournisseurs.<br><em>Direct usine.</em><br>Sans intermédiaire.</h1>
+  <p>Des contacts de fournisseurs chinois sur WeChat, classés par catégorie : ce qu'ils vendent, leurs prix, leurs minimums de commande. Plus un guide pour commander, te faire livrer et revendre sans te planter.</p>
+  <div class="cta">
+    <a href="#packs" class="btn">Choisir mon pack</a>
+    <a href="#contenu" class="btn ghost">Ce qu'il y a dedans</a>
+  </div>
+  <div class="facts">
+    <div><b>WeChat</b>contacts directs</div>
+    <div><b>Par catégorie</b>sapes, volants…</div>
+    <div><b>Accès immédiat</b>reçu par mail</div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Comment ça marche</h2>
+  <p class="lead">Pas de blabla. Tu choisis ta catégorie, tu reçois les contacts et la méthode, tu lances ta revente.</p>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>Tu choisis ton pack</h3><p>Vêtements, volants… une catégorie = une liste de fournisseurs.</p></div>
+    <div class="step"><div class="n">02</div><h3>Tu paies en ligne</h3><p>Paiement sécurisé par carte ou PayPal.</p></div>
+    <div class="step"><div class="n">03</div><h3>Tu reçois tout par mail</h3><p>La liste des fournisseurs + le guide, téléchargeables tout de suite.</p></div>
+    <div class="step"><div class="n">04</div><h3>Tu contactes et tu revends</h3><p>Messages prêts à copier-coller, calcul de marge, conseils de vente.</p></div>
+  </div>
+</div></section>
+
+<section id="packs"><div class="wrap">
+  <h2>Les packs</h2>
+  <p class="lead">Chaque pack contient la liste des fournisseurs de la catégorie et le guide Le Filon en bonus.</p>
+  <div class="packs">
+    <div class="pack hot">
+      <div class="badge">LE PLUS DEMANDÉ</div>
+      <div class="ico">👕</div>
+      <h3>Pack Vêtements</h3>
+      <p style="color:var(--mute)">Joggings, ensembles, t-shirts, sweats, sans marque.</p>
+      <div class="price">49,90 € <small>paiement unique</small></div>
+      <ul>
+        <li>Liste des fournisseurs vêtements sur WeChat</li>
+        <li>Ce qu'ils vendent, prix, minimums de commande</li>
+        <li>Calculateur de marge, taxes comprises</li>
+        <li>Bonus : le guide Le Filon (13 modules)</li>
+      </ul>
+      <a class="btn" href="https://goldavenue.gumroad.com/l/iilvtc" data-gumroad-overlay-checkout="true">Je prends le pack</a>
+    </div>
+    <div class="pack">
+      <div class="ico">🛞</div>
+      <h3>Pack Volants</h3>
+      <p style="color:var(--mute)">Volants auto personnalisés, LED, sport.</p>
+      <div class="price">99 € <small>paiement unique</small></div>
+      <ul>
+        <li>Liste des fournisseurs volants sur WeChat</li>
+        <li>Modèles, prix, minimums de commande</li>
+        <li>Guide spécial volants (vente, pub, livraison)</li>
+        <li>Bonus : le guide Le Filon (13 modules)</li>
+      </ul>
+      <span class="btn off" id="btn-volants">Disponible très vite</span>
+    </div>
+    <div class="pack soon">
+      <div class="ico">🧢</div>
+      <h3>Casquettes</h3>
+      <div class="price">Bientôt</div>
+      <ul><li>En préparation</li></ul>
+      <span class="btn off">Bientôt disponible</span>
+    </div>
+    <div class="pack soon">
+      <div class="ico">👟</div>
+      <h3>Chaussures</h3>
+      <div class="price">Bientôt</div>
+      <ul><li>En préparation</li></ul>
+      <span class="btn off">Bientôt disponible</span>
+    </div>
+  </div>
+</div></section>
+
+<section id="contenu"><div class="wrap">
+  <h2>Ce qu'il y a dedans</h2>
+  <p class="lead">Le cœur du pack, c'est la liste des fournisseurs. Le guide est là pour t'aider à t'en servir.</p>
+  <div class="inside">
+    <div class="box"><h3>📇 La liste des fournisseurs</h3><p>Pour chaque fournisseur : son identifiant WeChat, ce qu'il vend, la fourchette de prix, le minimum de commande et nos remarques. Dans un tableau clair, à ouvrir dans Excel ou sur ton téléphone.</p></div>
+    <div class="box"><h3>📘 Le guide Le Filon (bonus)</h3>
+      <ul>
+        <li>Installer WeChat et contacter un fournisseur</li>
+        <li>Les messages en anglais à copier-coller</li>
+        <li>Payer avec Alipay sans te faire arnaquer</li>
+        <li>Livraison, douane, octroi de mer à La Réunion</li>
+        <li>Photos, Vinted, Insta, TikTok : vendre</li>
+        <li>Se mettre en règle avec une micro-entreprise</li>
+      </ul></div>
+    <div class="box"><h3>🧮 Le calculateur de marge</h3><p>Tu rentres le prix d'achat, la livraison et les taxes : il te donne ton vrai prix de revient et ton prix de vente minimum.</p></div>
+    <div class="box warn"><h3>⚠️ Ce qu'on ne fait pas</h3><p>Pas de fausses marques : les packs contiennent uniquement des fournisseurs de produits sans marque. Pas de promesses de gains : tes résultats dépendent de ton travail. Les prix et minimums des fournisseurs peuvent changer : vérifie toujours avec eux avant de commander.</p></div>
+  </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <p class="lead">Ce qu'on nous demande le plus.</p>
+  <details><summary>Je reçois quoi exactement, et quand ?</summary><p>Juste après le paiement, tu reçois un e-mail avec le lien de téléchargement : la liste des fournisseurs de ta catégorie (tableau) et le guide Le Filon en PDF.</p></details>
+  <details><summary>Je ne parle pas anglais, c'est grave ?</summary><p>Non. Le guide contient tous les messages à copier-coller, et WeChat traduit automatiquement les réponses.</p></details>
+  <details><summary>Il faut combien pour commander chez les fournisseurs ?</summary><p>Ça dépend du fournisseur et de son minimum de commande (indiqué dans la liste). Le guide conseille de commencer par une petite commande test, autour de 100 à 150 €.</p></details>
+  <details><summary>Ce sont des marques ?</summary><p>Non, et on ne le fera jamais : vendre des copies de marques est illégal. Les fournisseurs proposent des produits sans marque.</p></details>
+  <details><summary>Ça marche depuis La Réunion ?</summary><p>Oui. Le guide explique la livraison vers La Réunion et les taxes à l'arrivée (octroi de mer, TVA à 8,5 %), et aussi vers la métropole.</p></details>
+  <details><summary>Je peux être remboursé ?</summary><p>Comme il s'agit d'un contenu numérique livré immédiatement, tu renonces à ton droit de rétractation en validant l'achat. En cas de problème (fichier illisible, lien qui ne marche pas), écris-nous et on règle ça.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Prêt à trouver ton filon ?</h2>
+  <p>Choisis ta catégorie, reçois les contacts, lance-toi.</p>
+  <a href="#packs" class="btn">Voir les packs</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div>© 2026 Le Filon · Contenu numérique, à usage personnel.</div>
+  <div class="hide-m">Paiement sécurisé et livraison par e-mail via Gumroad.</div>
+</div></footer>
+
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>
